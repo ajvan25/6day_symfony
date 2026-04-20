@@ -1,0 +1,29 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Register{% endblock %}
+
+{% block body %}
+    <h1>Register</h1>
+
+    {{ form_errors(registrationForm) }}
+
+    {{ form_start(registrationForm) }}
+    <div class="mb-3">
+    {{ form_row(registrationForm.first_name) }}
+    </div>
+     <div class="mb-3">
+    {{ form_row(registrationForm.last_name) }}
+     </div>
+      <div class="mb-3">
+    {{ form_row(registrationForm.email) }}
+        {{ form_row(registrationForm.plainPassword, {
+            label: 'Password'
+        }) }}
+        {{ form_row(registrationForm.agreeTerms) }}
+        </div>
+        <div class="mb-3">
+
+        <button type="submit" class="btn btn-success">Register</button>
+        </div>
+    {{ form_end(registrationForm) }}
+{% endblock %}
